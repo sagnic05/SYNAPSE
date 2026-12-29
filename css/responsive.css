@@ -1,0 +1,28 @@
+@media (min-width: 1600px) { #toolbar .tool-label { display: inline; } }
+@media (min-width: 1600px) and (max-width: 1850px) { #toolbar-actions .group:last-child .tool-label { display: none; } }
+@media (max-width: 1100px) and (min-width: 861px) { :root { --left: 200px; --right: 240px; } .brand img { width: 110px; } #project-name { width: 120px !important; } #save-state { display: none; } }
+@media (max-width: 860px) {
+  :root { --toolbar: 144px; --nav: 52px; }
+  body, body.hide-left, body.hide-right, body.hide-bottom { grid-template: "top" var(--toolbar) "canvas" minmax(0, 1fr) "nav" var(--nav) / minmax(0, 1fr); }
+  #toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; row-gap: 4px; }
+  #toolbar-actions { grid-column: 1 / -1; margin: 0; flex-wrap: wrap; justify-content: center; gap: 4px; overflow: visible; }
+  .group { border: 0; padding: 0; }
+  .group:nth-child(3) { order: -1; width: 100%; justify-content: center; }
+  /* Panel, palette and help buttons become a bottom navigation bar. */
+  .group:last-child { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav); justify-content: space-around; align-items: center; background: var(--surface); border-top: 1px solid var(--line); }
+  .project-meta { justify-content: flex-end; }
+  #project-name { width: 100% !important; max-width: 220px; }
+  .tool { min-width: 42px; height: 42px; }
+  .panel, body.hide-left #left, body.hide-right #right, body.hide-bottom #bottom { position: fixed; z-index: 40; visibility: hidden; transition: transform .2s, visibility .2s; box-shadow: var(--shadow); }
+  #left { top: var(--toolbar); bottom: var(--nav); left: 0; width: min(280px, 85vw); transform: translateX(-100%); }
+  #right { top: var(--toolbar); bottom: var(--nav); right: 0; width: min(310px, 88vw); transform: translateX(100%); }
+  #bottom { left: 0; right: 0; bottom: var(--nav); height: 45dvh; transform: translateY(100%); }
+  body.open-left #left, body.open-right #right, body.open-bottom #bottom { visibility: visible; transform: none; }
+  body.open-left #scrim, body.open-right #scrim, body.open-bottom #scrim { display: block; position: fixed; inset: var(--toolbar) 0 var(--nav); background: rgba(0, 0, 0, .5); z-index: 35; }
+  #minimap { width: 108px; height: 72px; bottom: 62px; }
+  .time-row { grid-template-columns: 26px 1fr 40px 70px; }
+  .port { width: 16px; height: 16px; }
+  .port::before { inset: -5px; }
+  input:not([type=checkbox], [type=range]), select, textarea { font-size: 16px; }
+  .lib-item button, .btn, .tabs button { min-height: 40px; }
+}

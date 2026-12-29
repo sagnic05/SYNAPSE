@@ -1,0 +1,10 @@
+:root {
+  color-scheme: dark;
+  --bg: #090c0e; --surface: #12181a; --surface-2: #192125; --glass: rgba(18, 25, 28, .88);
+  --line: #263135; --line-2: #37474d;
+  --text: #e8f3f0; --muted: #94a5a9;
+  --emerald: #34d399; --cyan: #22d3ee; --mint: #99f6c8; --amber: #fbbf24; --danger: #fb7185;
+  --radius: 6px; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --toolbar: 52px; --left: 240px; --right: 290px; --bottom: 190px;
+}

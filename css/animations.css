@@ -1,0 +1,44 @@
+.link.active .wire { animation: flow .5s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+/* The grid brightens only while a workflow is running. */
+#viewport::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(ellipse at center, rgba(52, 211, 153, .07), transparent 70%); }
+#viewport.executing::before { opacity: 1; animation: breathe 4s ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: scale(.96); } to { transform: scale(1.04); } }
+.toast { animation: rise .2s ease-out; }
+.modal[open] { animation: rise .18s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+#intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: opacity .35s; }
+#intro.leaving { opacity: 0; }
+#intro svg { width: min(720px, 94vw); }
+#intro-skip { position: absolute; right: 18px; bottom: 18px; }
+#intro .paths path { fill: none; stroke: var(--emerald); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#intro .signal { fill: var(--cyan); filter: drop-shadow(0 0 8px var(--cyan)); opacity: 0; }
+#intro .dots rect { fill: var(--surface-2); stroke: var(--mint); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+#intro .word { opacity: 0; }
+#intro .word rect { fill: none; }
+#intro .word text { fill: var(--text); font: 700 54px system-ui, sans-serif; letter-spacing: 12px; }
+#intro.play .signal { animation: appear .3s forwards; }
+#intro.play .paths path { animation: draw .7s ease-in-out forwards; }
+#intro.play .paths path:nth-child(1) { animation-delay: .35s; animation-duration: .4s; }
+#intro.play .paths path:nth-child(n+2) { animation-delay: .75s; }
+#intro.play .paths path:nth-child(5) { animation-delay: 1.4s; animation-duration: .6s; }
+#intro.play .dots rect { animation: pop .3s forwards; }
+#intro.play .dots rect:nth-child(1) { animation-delay: .7s; }
+#intro.play .dots rect:nth-child(2) { animation-delay: 1.35s; }
+#intro.play .dots rect:nth-child(3) { animation-delay: 1.5s; }
+#intro.play .dots rect:nth-child(4) { animation-delay: 1.65s; }
+#intro.play .dots rect:nth-child(5) { animation-delay: 1.95s; }
+#intro.play .word { animation: appear .6s 2.2s forwards; }
+#intro.play .paths, #intro.play .dots, #intro.play .signal-wrap { animation: recede .5s 2.1s forwards; }
+@keyframes recede { to { opacity: .12; } }
+@keyframes appear { to { opacity: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+
+body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation: none !important; transition: none !important; }
+body.no-motion #intro .word { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #intro .word { opacity: 1; }
+}

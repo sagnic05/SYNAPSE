@@ -1,0 +1,25 @@
+#viewport { grid-area: canvas; position: relative; overflow: hidden; touch-action: none; min-width: 0; min-height: 0; user-select: none;
+  background-color: var(--bg); background-image: radial-gradient(circle, #243036 1px, transparent 1.4px); background-size: 20px 20px; }
+#viewport.panning, #viewport.panning * { cursor: grab !important; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 0; height: 0; }
+#wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.wire { fill: none; stroke: var(--wire, var(--cyan)); stroke-width: 2; opacity: .55; pointer-events: none; }
+.wire-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
+.link:hover .wire { opacity: .9; }
+.link.carried .wire { opacity: 1; }
+.link.selected .wire { stroke: #fff; stroke-width: 3; opacity: 1; }
+.link.active .wire { opacity: 1; stroke-width: 2.6; stroke-dasharray: 8 6; }
+.pulse { fill: var(--wire); }
+.wire.ghost { stroke: var(--mint); stroke-dasharray: 5 5; opacity: .9; }
+.wire.ghost.invalid { stroke: var(--danger); }
+#selection-box { position: absolute; border: 1px solid var(--cyan); background: rgba(34, 211, 238, .08); pointer-events: none; }
+#onboarding { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 32px)); text-align: center; }
+#onboarding h1 { font-size: 22px; font-weight: 650; margin: 0 0 8px; }
+#onboarding p { color: var(--muted); }
+#onboarding .btn-row { justify-content: center; }
+.run-state { position: absolute; left: 10px; top: 10px; padding: 3px 10px; font: 11px var(--mono); background: var(--glass); border: 1px solid var(--line-2); border-radius: 20px; }
+.run-state::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
+.run-state.running::before { background: var(--emerald); } .run-state.paused::before { background: var(--amber); } .run-state.stopped::before { background: var(--danger); }
+#zoom-controls { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 2px; padding: 3px; background: var(--glass); border: 1px solid var(--line-2); border-radius: var(--radius); }
+#zoom-label { font: 11px var(--mono); min-width: 44px; text-align: center; }
+#minimap { position: absolute; right: 10px; bottom: 10px; background: var(--glass); border: 1px solid var(--line-2); border-radius: var(--radius); cursor: pointer; touch-action: none; }

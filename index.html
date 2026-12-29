@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'self'">
+  <title>SYNAPSE · Visual Logic &amp; Automation Studio</title>
+  <meta name="description" content="Connect logic. Build intelligence. A browser-based visual programming studio.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/nodes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header id="toolbar">
+    <div class="brand"><img src="assets/logo.svg" alt="SYNAPSE" width="132" height="28"></div>
+    <div class="project-meta">
+      <input id="project-name" aria-label="Project name" maxlength="60" spellcheck="false">
+      <small id="save-state" aria-live="polite">Saved</small>
+    </div>
+    <nav id="toolbar-actions" aria-label="Workflow actions"></nav>
+  </header>
+
+  <aside id="left" class="panel" aria-label="Node library">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-libtab="nodes">Nodes</button>
+      <button type="button" role="tab" data-libtab="templates">Templates</button>
+    </div>
+    <input id="library-search" type="search" placeholder="Search library" aria-label="Search library">
+    <div id="library-list" class="scroll"></div>
+  </aside>
+
+  <main id="viewport" aria-label="Workflow canvas">
+    <div id="world">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+      <div id="selection-box" hidden></div>
+    </div>
+    <div id="onboarding" class="overlay-ui" hidden>
+      <h1>Connect logic. Build intelligence.</h1>
+      <p>Drag a node from the library, then drag from an output port to an input port and press Run.</p>
+      <div class="btn-row">
+        <button type="button" id="onboard-templates" class="btn primary">Open a template</button>
+        <button type="button" id="onboard-add" class="btn">Add a node</button>
+      </div>
+    </div>
+    <span id="run-state" class="run-state idle overlay-ui" role="status">idle</span>
+    <div id="zoom-controls" class="overlay-ui"></div>
+    <canvas id="minimap" class="overlay-ui" width="180" height="120" aria-label="Minimap"></canvas>
+  </main>
+
+  <aside id="right" class="panel" aria-label="Node properties"><div id="inspector" class="scroll"></div></aside>
+
+  <section id="bottom" class="panel" aria-label="Execution console">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="console">Console</button>
+      <button type="button" role="tab" data-tab="timeline">Timeline</button>
+      <button type="button" role="tab" data-tab="errors">Errors <b id="error-count"></b></button>
+      <button type="button" role="tab" data-tab="data">Data inspector</button>
+      <button type="button" id="console-clear" class="clear">Clear</button>
+    </div>
+    <div id="console-body" class="scroll"></div>
+  </section>
+
+  <div id="scrim"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+
+  <div id="intro" hidden role="dialog" aria-label="SYNAPSE introduction">
+    <svg viewBox="0 0 640 360" aria-hidden="true">
+      <g class="paths">
+        <path pathLength="1" d="M80 180H200"/>
+        <path pathLength="1" d="M200 180C260 180 260 80 340 80H440"/>
+        <path pathLength="1" d="M200 180H460"/>
+        <path pathLength="1" d="M200 180C260 180 260 280 340 280H440"/>
+        <path pathLength="1" d="M440 80C510 80 500 180 560 180M460 180H560M440 280C510 280 500 180 560 180"/>
+      </g>
+      <g class="signal-wrap"><circle class="signal" cx="80" cy="180" r="7"/></g>
+      <g class="dots">
+        <rect x="186" y="166" width="28" height="28" rx="6"/><rect x="426" y="66" width="28" height="28" rx="6"/>
+        <rect x="446" y="166" width="28" height="28" rx="6"/><rect x="426" y="266" width="28" height="28" rx="6"/><rect x="546" y="166" width="28" height="28" rx="6"/>
+      </g>
+      <g class="word"><rect x="120" y="136" width="400" height="88" rx="8"/><text x="326" y="194" text-anchor="middle">SYNAPSE</text></g>
+    </svg>
+    <button type="button" id="intro-skip" class="btn">Skip intro</button>
+  </div>
+  <noscript>SYNAPSE needs JavaScript.</noscript>
+</body>
+</html>
